@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="vendor/scrollcraft.css">
   <link rel="stylesheet" href="css/tokens-v3.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/page-v4.css">
+  <link rel="stylesheet" href="css/page-v5.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -40,7 +40,7 @@
         <a href="#curriculum">Curriculum</a>
         <a href="#fees">Fees</a>
         <a class="btn btn--secondary masthead__cta" href="https://astc.ptut.edu.pk/admissions" target="_blank" rel="noopener noreferrer">
-          <span>Apply for Cohort 001</span>
+          <span>Reserve your seat</span>
           <svg class="btn__arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
         </a>
       </nav>
@@ -75,11 +75,18 @@
             <p class="hero__lead">Spend four weeks at PTUT Lahore practising client conversations, demos and proposals with 37 IT sales mentors.</p>
 
             <div class="hero__actions">
-              <a class="btn btn--signal" href="https://astc.ptut.edu.pk/admissions" target="_blank" rel="noopener noreferrer">
-                <span>Apply for Cohort 001</span>
-                <svg class="btn__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+              <a class="btn btn--signal btn--signal-lg" href="https://astc.ptut.edu.pk/admissions" target="_blank" rel="noopener noreferrer">
+                <span>Reserve your seat (PKR 7,500)</span>
+                <svg class="btn__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
               </a>
               <a class="link-quiet hero__secondary" href="#mentors">Meet the mentors</a>
+            </div>
+
+            <div class="hero__urgency" aria-live="off">
+              <span class="hero__urgency-dot" aria-hidden="true"></span>
+              <span class="hero__urgency-timer num" data-countdown-inline>11d 14h 55m 00s</span>
+              <span class="hero__urgency-sep" aria-hidden="true"></span>
+              <span class="hero__urgency-note">to Cohort 001 launch (30 seats total)</span>
             </div>
           </div>
 
@@ -1604,9 +1611,16 @@
             <p class="fees__note">Ask about instalments or subsidies on the remaining tuition balance. Exact weekly class timings are confirmed directly with admitted candidates.</p>
 
             <div class="countdown" id="countdown" aria-live="off">
-              <p class="countdown__label">Countdown to launch (<time datetime="2027-01-11T09:00:00+05:00">11 January 2027, 9:00 am PKT</time>)</p>
+              <p class="countdown__label">Cohort 001 starts in (<time datetime="2027-01-11T09:00:00+05:00">11 January 2027, 9:00 am PKT</time>)</p>
               <div class="countdown__units" id="countdown-units">
                 <p class="countdown__fallback">Cohort 001 begins 11 January 2027 at PTUT Lahore Campus.</p>
+              </div>
+              <div class="fees__cta-wrap">
+                <a class="btn btn--signal btn--signal-lg" href="https://astc.ptut.edu.pk/admissions" target="_blank" rel="noopener noreferrer">
+                  <span>Reserve your seat (PKR 7,500)</span>
+                  <svg class="btn__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+                </a>
+                <p class="fees__cta-sub">Secures 1 of 30 seats. Remaining balance eligible for instalments or subsidies.</p>
               </div>
             </div>
           </div>
@@ -1692,7 +1706,14 @@
             <img class="colophon__logo" src="assets/brand/itsea-wordmark-light-ink.svg" alt="ITSEA" width="160" height="44">
             <h2 class="colophon__title">Thirty seats. Eleven January.</h2>
             <p class="colophon__lead">Apply through the PTUT ASTC admissions portal, or use one of the scholarship and orientation forms below.</p>
-            <a class="btn btn--primary colophon__cta" href="https://astc.ptut.edu.pk/admissions" target="_blank" rel="noopener noreferrer">Apply for Cohort 001</a>
+            <div class="colophon__urgency" aria-live="off">
+              <span class="colophon__urgency-label">Doors close before launch:</span>
+              <span class="colophon__urgency-timer num" data-countdown-inline>11d 14h 55m 00s</span>
+            </div>
+            <a class="btn btn--signal btn--signal-lg colophon__cta" href="https://astc.ptut.edu.pk/admissions" target="_blank" rel="noopener noreferrer">
+              <span>Reserve your seat (PKR 7,500)</span>
+              <svg class="btn__arrow" width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+            </a>
 
             <ul class="colophon__forms" aria-label="Additional verified public forms">
               <li><a href="https://forms.gle/f5JaUoaG8yLPRkKS8" target="_blank" rel="noopener noreferrer">Apply for scholarship</a></li>
@@ -1785,7 +1806,19 @@
     </div>
   </dialog>
 
+  <!-- Mobile sticky enrollment bar (appears after scrolling past hero on small screens) -->
+  <div class="mobile-bar" id="mobile-bar" hidden aria-label="Quick enrollment">
+    <div class="mobile-bar__meta" aria-live="off">
+      <span class="mobile-bar__timer num" data-countdown-inline>11d 14h 55m 00s</span>
+      <span class="mobile-bar__sub">Cohort 001 (30 seats)</span>
+    </div>
+    <a class="btn btn--signal mobile-bar__cta" href="https://astc.ptut.edu.pk/admissions" target="_blank" rel="noopener noreferrer">
+      <span>Reserve seat</span>
+      <svg class="btn__arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+    </a>
+  </div>
+
   <script src="vendor/scrollcraft.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main-v5.js"></script>
 </body>
 </html>

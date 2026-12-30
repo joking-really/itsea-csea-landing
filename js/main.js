@@ -421,31 +421,65 @@
     });
   }
 
-  /* ------------------------- Act 8: Live countdown to 11 Jan 2027 PKT -- */
+  /* ------------------------- Act 8 + Hero + Colophon: Live countdown -- */
   var countdownUnits = document.getElementById('countdown-units');
+  var inlineTimers = Array.prototype.slice.call(document.querySelectorAll('[data-countdown-inline]'));
   var launchTime = new Date('2027-01-11T09:00:00+05:00').getTime();
 
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
   function updateCountdown() {
-    if (!countdownUnits) return;
     var diff = launchTime - Date.now();
     if (diff <= 0) {
-      countdownUnits.innerHTML = '<p class="countdown__live">Cohort 001 is live</p>';
+      if (countdownUnits) {
+        countdownUnits.innerHTML = '<p class="countdown__live">Cohort 001 is live</p>';
+      }
+      inlineTimers.forEach(function (el) {
+        el.textContent = 'Cohort 001 is live';
+      });
       return false;
     }
     var days = Math.floor(diff / 86400000);
     var hours = Math.floor((diff % 86400000) / 3600000);
     var minutes = Math.floor((diff % 3600000) / 60000);
-    countdownUnits.innerHTML =
-      '<div class="countdown__unit"><span class="countdown__value num">' + days + '</span><span class="countdown__name">days</span></div>' +
-      '<div class="countdown__unit"><span class="countdown__value num">' + hours + '</span><span class="countdown__name">hours</span></div>' +
-      '<div class="countdown__unit"><span class="countdown__value num">' + minutes + '</span><span class="countdown__name">minutes</span></div>';
+    var seconds = Math.floor((diff % 60000) / 1000);
+    var compact = days + 'd ' + pad2(hours) + 'h ' + pad2(minutes) + 'm ' + pad2(seconds) + 's';
+
+    if (countdownUnits) {
+      countdownUnits.innerHTML =
+        '<div class="countdown__unit"><span class="countdown__value num">' + days + '</span><span class="countdown__name">days</span></div>' +
+        '<div class="countdown__unit"><span class="countdown__value num">' + pad2(hours) + '</span><span class="countdown__name">hours</span></div>' +
+        '<div class="countdown__unit"><span class="countdown__value num">' + pad2(minutes) + '</span><span class="countdown__name">minutes</span></div>' +
+        '<div class="countdown__unit countdown__unit--sec"><span class="countdown__value num">' + pad2(seconds) + '</span><span class="countdown__name">seconds</span></div>';
+    }
+    inlineTimers.forEach(function (el) {
+      el.textContent = compact;
+    });
     return true;
   }
 
   if (updateCountdown()) {
     var cdTimer = setInterval(function () {
       if (!updateCountdown()) clearInterval(cdTimer);
-    }, 30000);
+    }, 1000);
+  }
+
+  /* --------------------------- Mobile sticky enrollment bar -- */
+  var mobileBar = document.getElementById('mobile-bar');
+  var heroSection = document.getElementById('top');
+  if (mobileBar && heroSection && 'IntersectionObserver' in window) {
+    var barObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          mobileBar.setAttribute('hidden', '');
+        } else {
+          mobileBar.removeAttribute('hidden');
+        }
+      });
+    }, { threshold: 0.05 });
+    barObserver.observe(heroSection);
   }
 
   /* --------------------------------- Act 9: Copy-to-clipboard emails -- */
