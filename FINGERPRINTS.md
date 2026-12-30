@@ -1,0 +1,9 @@
+# FINGERPRINTS
+
+Registry of shipped Scroll-Craft structures for `redesign-v2/`. Each new build must differ from EVERY existing row on at least 4 of the 6 structural dimensions.
+
+Initially empty before this redesign. Planned row recorded below (update status from `planned` to `shipped` after verification passes).
+
+| Build | Status | 1. Grammar | 2. Nav Treatment | 3. Hero Device | 4. Act-Sequence Shape | 5. Close Pattern | 6. Signature Move | World & Palette |
+|---|---|---|---|---|---|---|---|---|
+| ITSEA CSEA Cohort 001 (`redesign-v2`) | planned | Chaptered editorial (with prospectus cover & masthead adaptations) | Single-line 64px sticky editorial masthead carrying vector SVG wordmark, live updating chapter folio, 3 section jumps, and 1 square Apply button | Asymmetric Stage cover with 4-plane `parallax` depth stack (hairline grid bed, layered mid-plane portrait plates, foreground `shabahat-bokhari.webp` RGBA cutout, left-aligned text & fee rule) | `parallax` (1.0vh) -> `flow`+`count` (0.85vh) -> `pan` (2.4vh) -> `flow` directory (1.2vh) -> `reveal` silence (0.8vh) -> `pin` peak (3.2vh) -> `reveal` photos (1.0vh) -> `flow` syllabus (1.1vh) -> `count` fees/countdown (1.1vh) -> `flow` colophon (0.75vh); 10 acts, ~13.4vh total, zero video scrub, zero drift gradients | Hard-cut archival ink (`#111412`) colophon band with inverted light SVG wordmark, single primary apply button, verified public backup form links, and named WhatsApp/email desks (no newsletter form) | **The 20-Second Pitch Desk**: scroll-scrubbed (`--sc-p`) AND manually switchable/steppable pitch workbench transforming real Cohort 001 scripts (Cinema Booking App & 11 pm Lahore Boutique) across 4 beats while checking off the 4 sales-engineering pillars | Light warm alabaster paper (`#F6F4EF`), warm well (`#ECE8DF`), archival charcoal ink (`#111412`), printer's forest green (`#185C3A`), Bricolage Grotesque condensed 800 + Source Serif 4 400, 0px square rules |
