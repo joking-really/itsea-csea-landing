@@ -232,25 +232,58 @@
   display: block;
 }
 
-.hero__plane--rizwan {
-  top: 7%;
-  right: 4%;
-  width: clamp(7.5rem, 12.2vw, 10.75rem);
+.hero__plane--shabahat {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(14.5rem, 20.5vw, 17rem);
   z-index: calc(var(--z-base) + 1);
+  pointer-events: none;
 }
 
-.hero__plane--meer {
-  bottom: 24%;
-  left: 3%;
-  width: clamp(7.5rem, 11.8vw, 10.5rem);
+.hero__plane--faisal {
+  bottom: -1%;
+  left: -1%;
+  width: clamp(12.25rem, 18.5vw, 15.25rem);
   z-index: calc(var(--z-base) + 2);
+  pointer-events: none;
 }
 
-.hero__plane--mehmood {
-  bottom: 8%;
-  right: 4.5%;
-  width: clamp(8.5rem, 13.8vw, 12.25rem);
-  z-index: calc(var(--z-base) + 3);
+.hero__plane--ahmed {
+  bottom: -3rem;
+  right: -1.6%;
+  width: clamp(12.25rem, 18.2vw, 15.375rem);
+  max-width: 15.375rem;
+  z-index: calc(var(--z-base) + 2);
+  pointer-events: none;
+}
+
+.hero__cutout {
+  width: 100%;
+  line-height: 0;
+}
+
+.hero__cutout img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero__cutout--shabahat img {
+  opacity: 0.92;
+  filter: saturate(0.75) contrast(0.94);
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 74%, transparent 98%);
+  mask-image: linear-gradient(to bottom, var(--color-ink) 74%, transparent 98%);
+}
+
+.hero__cutout--faisal img {
+  opacity: 0.95;
+  filter: saturate(0.86) contrast(0.97);
+}
+
+.hero__cutout--ahmed img {
+  opacity: 0.96;
+  filter: contrast(0.98);
 }
 
 .hero__portrait {
@@ -275,20 +308,11 @@
   object-position: center 18%;
 }
 
-.hero__portrait--rizwan,
-.hero__portrait--meer {
-  aspect-ratio: 1 / 1;
-}
-
-.hero__portrait--mehmood {
-  aspect-ratio: 365 / 411;
-}
-
 .hero__subject-wrap {
   position: absolute;
-  bottom: -2%;
+  bottom: -1%;
   left: 0;
-  right: 6%;
+  right: 0;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -297,8 +321,8 @@
 }
 
 .hero__subject {
-  width: clamp(19rem, 30vw, 27rem);
-  max-width: 78%;
+  width: clamp(17.25rem, 24.5vw, 20.25rem);
+  max-width: 56%;
   line-height: 0;
 }
 
@@ -306,14 +330,25 @@
   width: 100%;
   height: auto;
   display: block;
+  filter: drop-shadow(0 0.5rem 1.25rem color-mix(in oklch, var(--color-ink) 18%, transparent));
 }
 
 .hero__caption {
   margin-top: var(--space-sm);
   font-size: var(--text-xs);
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--color-muted);
   text-align: left;
+}
+
+.hero__caption a {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--color-ink-2);
+  vertical-align: baseline;
 }
 
 /* ----------------------------------------------------------- Act 1: Gap -- */
@@ -1790,39 +1825,40 @@ html:not(.sc-js) [data-sc-reveal] {
   }
 
   .hero__stage {
-    height: clamp(16rem, 58vw, 20rem);
+    height: clamp(17.5rem, 66vw, 22rem);
   }
 
   .hero__plane--grid {
     inset: 4% 0 0 0;
   }
 
-  .hero__plane--rizwan {
-    top: 6%;
-    right: 2.5%;
-    width: clamp(4.25rem, 20vw, 5.75rem);
+  .hero__plane--shabahat {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(7.25rem, 29vw, 9rem);
   }
 
-  .hero__plane--meer {
-    bottom: 18%;
-    left: 2%;
-    width: clamp(4.25rem, 19vw, 5.5rem);
+  .hero__plane--faisal {
+    bottom: -1%;
+    left: -1.5%;
+    width: clamp(7rem, 28vw, 8.75rem);
   }
 
-  .hero__plane--mehmood {
-    bottom: 6%;
-    right: 2.5%;
-    width: clamp(4.25rem, 20vw, 5.75rem);
+  .hero__plane--ahmed {
+    bottom: -1.7rem;
+    right: -2.5%;
+    width: clamp(7.25rem, 29vw, 9rem);
   }
 
   .hero__subject-wrap {
     right: 0;
-    bottom: -2%;
+    bottom: -1%;
   }
 
   .hero__subject {
-    width: clamp(12rem, 48vw, 15.75rem);
-    max-width: 68%;
+    width: clamp(9.75rem, 39vw, 12.25rem);
+    max-width: 49%;
   }
 
   .gap__grid,
