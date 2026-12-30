@@ -1518,9 +1518,9 @@ html.sc-js .pitch-desk .beat-card:not(.is-active) {
   margin: var(--space-xl) 0 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  gap: var(--space-sm) var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
 }
 
 .colophon__forms a {
