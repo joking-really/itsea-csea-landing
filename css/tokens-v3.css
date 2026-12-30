@@ -1,0 +1,150 @@
+/* Hallmark · theme: Editorial (dealt 1/3, seed minimal-light-paper-editorial-itsea-650c·161fe4d7·2026-12-30·r0) · grammar: chaptered-editorial · hero: stage-layered · job: apply · posture: restrained · nav: masthead-folio · footer: colophon-band */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, 37 photographed mentors threaten visual bloat; condensed into 5-col 76px avatar tiles plus 1 honest mentor-invite tile (38 total, zero orphan rows) with details in a native profile dialog */
+
+:root {
+  /* Core paper, ink, neutral, and printer's green tokens (OKLCH, in-gamut sRGB) */
+  --color-paper: oklch(96.73% 0.0070 88.6);          /* #F6F4EF warm alabaster */
+  --color-paper-2: oklch(93.16% 0.0128 86.8);        /* #ECE8DF warm well */
+  --color-paper-3: oklch(89.82% 0.0170 88.0);        /* #E2DDD1 deeper well */
+  --color-ink: oklch(18.71% 0.0062 156.6);           /* #111412 archival charcoal (16.87:1 on paper) */
+  --color-ink-2: oklch(28.09% 0.0069 145.4);         /* #272A27 reading ink (13.21:1 on paper) */
+  --color-muted: oklch(43.46% 0.0115 93.7);          /* #53514A warm slate (7.23:1 on paper, 6.50:1 on paper-2) */
+  --color-rule: oklch(85.52% 0.0172 88.0);           /* #D4CFC3 hairline divider */
+  --color-rule-2: oklch(58.40% 0.0175 86.5);         /* #807B70 control edge (3.83:1 on paper, 3.45:1 on paper-2) */
+  --color-accent: oklch(42.33% 0.0880 157.0);        /* #185C3A printer's forest green (7.26:1 on paper) */
+  --color-accent-hover: oklch(34.53% 0.0706 156.9);  /* #11442A pressed forest green */
+  --color-accent-ink: oklch(96.73% 0.0070 88.6);     /* #F6F4EF ink on accent (7.26:1) */
+  --color-accent-soft: oklch(93.69% 0.0133 159.9);   /* #E3EDE7 quiet active wash */
+  --color-accent-on-dark: oklch(76.30% 0.1138 157.9);/* #6EC896 accent on ink band (9.15:1) */
+  --color-focus: oklch(42.33% 0.0880 157.0);         /* #185C3A instant focus ring (7.26:1) */
+  --color-danger: oklch(43.43% 0.1295 31.3);         /* #8A2D1F struck feature-dump cue (6.94:1 on paper-2) */
+  --color-signal: oklch(54.2% 0.198 30.8);           /* #CF3414 vermilion hero accent (5.05:1 with white ink) */
+  --color-signal-hover: oklch(47.2% 0.190 29.5);     /* #B0270D pressed vermilion */
+  --color-on-signal: oklch(99.4% 0.002 90);          /* #FEFEFC crisp white on signal */
+  --color-portrait-bg: oklch(77.5% 0.003 90);        /* #B5B6B4 studio monochrome backdrop */
+
+  /* Reversed ink band tokens */
+  --color-obsidian: oklch(18.71% 0.0062 156.6);      /* #111412 fixed dark surface anchor */
+  --color-ink-surface: oklch(22.11% 0.0083 153.2);   /* #181C19 subtle dark well */
+  --color-ink-muted: oklch(76.69% 0.0160 90.3);      /* #B7B3A8 readable secondary on ink (8.85:1) */
+  --color-ink-rule: oklch(30.28% 0.0099 151.5);      /* #2B302C hairline on ink */
+
+  /* Overlay and scrim tokens */
+  --color-backdrop: oklch(18.71% 0.0062 156.6 / 0.56);
+  --color-selection-bg: color-mix(in oklab, var(--color-accent) 20%, transparent);
+  --color-photo-edge: color-mix(in oklab, var(--color-ink) 9%, transparent);
+  --color-grid-line: color-mix(in oklab, var(--color-ink) 7%, transparent);
+
+  /* Typography: two families, three weights total (400, 500, 800) */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Source Serif 4", ui-serif, Georgia, serif;
+  --display-weight: 800;
+  --label-weight: 500;
+  --body-weight: 400;
+
+  /* Fluid type scale (aligned to Hallmark editorial steps) */
+  --text-display: clamp(2.85rem, 4.7vw, 5.25rem);
+  --text-display-s: clamp(2.05rem, 3.2vw, 3.55rem);
+  --text-section: clamp(1.95rem, 2.9vw, 3.25rem);
+  --text-title: clamp(1.25rem, 1.45vw, 1.5625rem);
+  --text-lead: clamp(1.0625rem, 1.15vw, 1.3125rem);
+  --text-md: 1rem;
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
+  /* Tracking (untracked on labels/body per Gate 67; tight optical on display) */
+  --tracking-display: -0.018em;
+  --tracking-tight: -0.012em;
+  --tracking-normal: 0em;
+
+  /* Spacing scale */
+  --space-3xs: 0.125rem; /* 2px */
+  --space-2xs: 0.25rem;  /* 4px */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 0.75rem;   /* 12px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2.5rem;    /* 40px */
+  --space-2xl: 4rem;     /* 64px */
+  --space-3xl: 6rem;     /* 96px */
+  --space-4xl: 9rem;     /* 144px */
+
+  /* Section rhythm steps (varied, never identical everywhere) */
+  --section-gap-s: clamp(4.25rem, 7vw, 7.5rem);      /* ~120px at 1440 */
+  --section-gap: clamp(5rem, 8.5vw, 9rem);           /* ~144px at 1440 */
+  --section-gap-l: clamp(6rem, 10vw, 11rem);         /* ~176px at 1440 */
+
+  /* Canvas & grid */
+  --container: 1440px;
+  --gutter: clamp(1rem, 4.44vw, 4rem);               /* 16px mobile, 64px at 1440 */
+  --gap-columns: clamp(1rem, 2.2vw, 2rem);           /* 32px at 1440 */
+  --measure: 62ch;
+  --nav-height: 4rem;                                /* 64px sticky masthead */
+
+  /* Square editorial system */
+  --radius-card: 0;
+  --radius-pill: 0;
+  --radius-control: 0;
+  --rule-hair: 1px;
+  --rule-mid: 2px;
+  --rule-heavy: 4px;
+  --shadow-card: none;
+  --shadow-dialog: 0 24px 64px color-mix(in oklab, var(--color-ink) 22%, transparent);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 380ms;
+
+  /* Control heights (marketing 48px floor per Gate 39b) */
+  --control-h: 3rem;
+  --control-h-sm: 2.75rem;
+
+  /* Z-index layers (Hallmark §3) */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Scroll-Craft engine overrides (loaded after vendor/scrollcraft.css) */
+  --sc-canvas: var(--color-paper);
+  --sc-surface: var(--color-paper-2);
+  --sc-ink: var(--color-ink);
+  --sc-ink-soft: var(--color-muted);
+  --sc-accent: var(--color-accent);
+  --sc-accent-ink: var(--color-accent-ink);
+  --sc-hairline: var(--color-rule);
+  --sc-hairline-strong: var(--color-rule-2);
+  --sc-font-display: var(--font-display);
+  --sc-font-text: var(--font-body);
+  --sc-font-mono: var(--font-display);
+  --sc-track-tight: var(--tracking-display);
+  --sc-track-snug: var(--tracking-tight);
+  --sc-track-normal: var(--tracking-normal);
+  --sc-track-wide: var(--tracking-normal);
+  --sc-measure: var(--measure);
+  --sc-gutter: var(--gutter);
+  --sc-maxw: var(--container);
+  --sc-section: var(--section-gap);
+  --sc-r-sm: 0;
+  --sc-r-md: 0;
+  --sc-r-lg: 0;
+  --sc-r-pill: 0;
+  --sc-e1: none;
+  --sc-e2: none;
+  --sc-e3: none;
+  --sc-edge: none;
+  --sc-ease-out: var(--ease-out);
+  --sc-ease-in-out: var(--ease-in-out);
+  --sc-z-stage: var(--z-sticky);
+  --sc-z-copy: calc(var(--z-sticky) + 20);
+  --sc-z-chrome: var(--z-sticky-nav);
+}
