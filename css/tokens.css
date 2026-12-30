@@ -18,6 +18,10 @@
   --color-accent-on-dark: oklch(76.30% 0.1138 157.9);/* #6EC896 accent on ink band (9.15:1) */
   --color-focus: oklch(42.33% 0.0880 157.0);         /* #185C3A instant focus ring (7.26:1) */
   --color-danger: oklch(43.43% 0.1295 31.3);         /* #8A2D1F struck feature-dump cue (6.94:1 on paper-2) */
+  --color-signal: oklch(54.2% 0.198 30.8);           /* #CF3414 vermilion hero accent (5.05:1 with white ink) */
+  --color-signal-hover: oklch(47.2% 0.190 29.5);     /* #B0270D pressed vermilion */
+  --color-on-signal: oklch(99.4% 0.002 90);          /* #FEFEFC crisp white on signal */
+  --color-portrait-bg: oklch(77.5% 0.003 90);        /* #B5B6B4 studio monochrome backdrop */
 
   /* Reversed ink band tokens */
   --color-obsidian: oklch(18.71% 0.0062 156.6);      /* #111412 fixed dark surface anchor */
